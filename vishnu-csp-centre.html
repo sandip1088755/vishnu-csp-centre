@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Vishnu CSP Centre — Lakarmara Main Road, Doi Mehrma, Jharkhand. Banking, Aadhaar, PAN Card, Government Schemes aur Digital Services."/>
+  <title>Vishnu CSP Centre - Banking & Government Services | Doi Mehrma, Jharkhand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0f1f45; --navy-mid: #1a2f60; --navy-light: #2a4080;
+      --gold: #f5a623; --gold-light: #fdd87a; --gold-dark: #d4891c;
+      --white: #ffffff; --gray-light: #f4f6fb; --gray: #6b7280; --gray-mid: #e5e7eb;
+      --green: #16a34a; --green-light: #dcfce7; --red: #dc2626;
+      --shadow: 0 4px 24px rgba(15,31,69,0.12);
+      --shadow-lg: 0 12px 40px rgba(15,31,69,0.18);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--white); color: var(--navy); overflow-x: hidden; }
+
+    /* ── TOPBAR ── */
+    .topbar { background: var(--navy); color: #cdd5e0; font-size: 0.76rem; padding: 7px 0; }
+    .topbar .inner { max-width: 1200px; margin: auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .topbar a { color: var(--gold); text-decoration: none; }
+
+    /* ── NAV ── */
+    nav { background: var(--white); box-shadow: 0 2px 12px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 999; }
+    .nav-inner { max-width: 1200px; margin: auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon { width: 48px; height: 48px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--gold); font-weight: 800; flex-shrink: 0; }
+    .logo-text .name { font-size: 1.1rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .logo-text .tagline { font-size: 0.62rem; color: var(--gray); letter-spacing: 0.06em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--navy); font-weight: 600; font-size: 0.86rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-btn { background: var(--gold); color: var(--navy); border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all .2s; white-space: nowrap; }
+    .nav-btn:hover { background: var(--gold-dark); transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: all .3s; }
+    .mobile-menu { display: none; position: fixed; top: 68px; left: 0; right: 0; background: white; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 998; padding: 20px; flex-direction: column; gap: 14px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { text-decoration: none; color: var(--navy); font-weight: 600; font-size: 1rem; padding: 10px 0; border-bottom: 1px solid var(--gray-mid); }
+
+    /* ── HERO ── */
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #2a4080 100%); color: var(--white); padding: 80px 20px 90px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -60px; left: -40px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+    .hero-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+    .hero-badge { display: inline-block; background: rgba(245,166,35,0.18); border: 1px solid rgba(245,166,35,0.4); color: var(--gold-light); font-size: 0.72rem; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-bottom: 18px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { font-size: 1rem; color: #b8c4d8; line-height: 1.75; margin-bottom: 30px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 13px 26px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all .2s; }
+    .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,166,35,0.4); }
+    .btn-outline { background: transparent; color: var(--white); padding: 13px 26px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; border: 2px solid rgba(255,255,255,0.3); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all .2s; }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+    .hero-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13); backdrop-filter: blur(12px); border-radius: 20px; padding: 32px 26px; }
+    .hero-card h3 { font-size: 0.95rem; color: var(--gold); margin-bottom: 22px; font-weight: 600; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .stat-item { text-align: center; }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--white); }
+    .stat-label { font-size: 0.7rem; color: #8ba0c0; margin-top: 2px; }
+    .open-badge { margin-top: 22px; background: rgba(22,163,74,0.18); border: 1px solid rgba(22,163,74,0.35); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; flex-shrink: 0; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+    .open-text { font-size: 0.8rem; color: #86efac; font-weight: 600; }
+
+    /* ── NOTICE STRIP ── */
+    .notices { background: #fef9ec; padding: 14px 20px; }
+    .notices-inner { max-width: 1200px; margin: auto; display: flex; flex-direction: column; gap: 8px; }
+    .notice-strip { background: #fffbeb; border-left: 4px solid var(--gold); border-radius: 8px; padding: 12px 16px; display: flex; gap: 10px; align-items: flex-start; }
+    .notice-strip span { font-size: 0.82rem; color: #78350f; line-height: 1.55; }
+
+    /* ── SECTIONS ── */
+    section { padding: 68px 20px; }
+    .section-inner { max-width: 1200px; margin: auto; }
+    .section-tag { font-size: 0.7rem; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+    .section-title { font-size: 2rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .section-sub { font-size: 0.95rem; color: var(--gray); max-width: 560px; line-height: 1.7; }
+    .section-head { text-align: center; margin-bottom: 48px; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap { background: var(--navy); padding: 10px 0; overflow: hidden; position: relative; }
+    .marquee-track { display: flex; gap: 0; animation: marquee 22s linear infinite; width: max-content; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item { white-space: nowrap; padding: 0 30px; font-size: 0.78rem; color: var(--gold-light); font-weight: 600; }
+    .marquee-dot { color: var(--gold); margin: 0 4px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── SERVICES ── */
+    .services-bg { background: var(--white); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+    .service-card { background: var(--gray-light); border-radius: 16px; padding: 26px 22px; box-shadow: var(--shadow); transition: all .25s; border: 2px solid transparent; cursor: default; }
+    .service-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: var(--shadow-lg); background: white; }
+    .svc-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 14px; }
+    .service-card h3 { font-size: 0.96rem; font-weight: 700; color: var(--navy); margin-bottom: 7px; }
+    .service-card p { font-size: 0.8rem; color: var(--gray); line-height: 1.6; }
+    .svc-badge { display: inline-block; margin-top: 10px; font-size: 0.66rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #dcfce7; color: var(--green); }
+    .svc-badge.orange { background: #fff7ed; color: #ea580c; }
+    .svc-badge.blue { background: #eff6ff; color: #2563eb; }
+
+    /* ── PROCESS ── */
+    .process-bg { background: var(--gray-light); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; counter-reset: step; }
+    .step-card { background: white; border-radius: 16px; padding: 28px 22px; box-shadow: var(--shadow); position: relative; text-align: center; }
+    .step-num { width: 40px; height: 40px; background: var(--gold); color: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin: 0 auto 14px; }
+    .step-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .step-card p { font-size: 0.8rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── BOOKING ── */
+    .booking-bg { background: var(--white); }
+    .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .booking-info h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 14px; color: var(--navy); }
+    .booking-info p { color: var(--gray); line-height: 1.7; margin-bottom: 20px; font-size: 0.9rem; }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .info-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--navy); }
+    .info-list li::before { content: '✓'; color: var(--green); font-weight: 800; font-size: 0.95rem; flex-shrink: 0; margin-top: 1px; }
+    .doc-needed { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 18px; }
+    .doc-needed h4 { font-size: 0.85rem; font-weight: 700; color: #1d4ed8; margin-bottom: 10px; }
+    .doc-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .doc-tag { font-size: 0.75rem; background: white; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+    .booking-form { background: var(--navy); border-radius: 20px; padding: 34px 28px; color: var(--white); }
+    .booking-form h3 { font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 22px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-group label { font-size: 0.78rem; font-weight: 600; color: #8ba0c0; }
+    .form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 11px 13px; color: var(--white); font-size: 0.86rem; font-family: inherit; transition: border .2s; outline: none; width: 100%; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: #4a6080; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select option { background: var(--navy); }
+    .submit-btn { width: 100%; background: var(--gold); color: var(--navy); border: none; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 0.96rem; cursor: pointer; transition: all .2s; margin-top: 4px; }
+    .submit-btn:hover { background: var(--gold-dark); transform: translateY(-1px); }
+    .success-msg { display: none; background: #dcfce7; border: 1px solid #86efac; border-radius: 10px; padding: 14px; text-align: center; color: var(--green); font-weight: 600; margin-top: 12px; font-size: 0.88rem; }
+
+    /* ── WHY US ── */
+    .why-bg { background: linear-gradient(135deg, var(--navy) 0%, #1e3070 100%); color: var(--white); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+    .why-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 26px 20px; text-align: center; transition: all .2s; }
+    .why-card:hover { background: rgba(245,166,35,0.1); border-color: rgba(245,166,35,0.3); }
+    .why-icon { font-size: 2rem; margin-bottom: 12px; }
+    .why-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 7px; }
+    .why-card p { font-size: 0.78rem; color: #8ba0c0; line-height: 1.65; }
+
+    /* ── TESTIMONIALS ── */
+    .test-bg { background: var(--gray-light); }
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+    .test-card { background: var(--white); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); }
+    .stars { color: var(--gold); font-size: 0.95rem; margin-bottom: 10px; }
+    .test-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; font-style: italic; margin-bottom: 14px; }
+    .test-author { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 36px; height: 36px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+    .author-name { font-size: 0.86rem; font-weight: 700; color: var(--navy); }
+    .author-loc { font-size: 0.7rem; color: var(--gray); }
+
+    /* ── CONTACT + MAP ── */
+    .contact-bg { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .contact-box { background: var(--navy); border-radius: 20px; padding: 34px 28px; color: var(--white); }
+    .contact-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--gold); margin-bottom: 22px; }
+    .contact-item { display: flex; gap: 13px; margin-bottom: 18px; align-items: flex-start; }
+    .contact-icon { width: 40px; height: 40px; background: rgba(245,166,35,0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-label { font-size: 0.68rem; color: #8ba0c0; margin-bottom: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-value { font-size: 0.88rem; color: var(--white); font-weight: 600; line-height: 1.4; }
+    .contact-value a { color: var(--gold); text-decoration: none; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .hours-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .hours-table td { padding: 8px 0; font-size: 0.82rem; color: #b8c4d8; }
+    .hours-table td:last-child { text-align: right; color: #4ade80; font-weight: 600; }
+    .hours-table tr.closed td:last-child { color: #fca5a5; }
+    .map-wrap { border-radius: 16px; overflow: hidden; border: 3px solid var(--gold); box-shadow: var(--shadow-lg); }
+    .map-wrap iframe { width: 100%; height: 380px; display: block; border: none; }
+    .map-cta { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .map-btn { flex: 1; background: var(--navy); color: white; text-align: center; padding: 11px 16px; border-radius: 10px; text-decoration: none; font-size: 0.82rem; font-weight: 600; transition: all .2s; min-width: 130px; }
+    .map-btn:hover { background: var(--navy-light); transform: translateY(-1px); }
+    .map-btn.gold { background: var(--gold); color: var(--navy); }
+    .map-btn.gold:hover { background: var(--gold-dark); }
+
+    /* ── QUICK LINKS (TOOL TRACKER) ── */
+    .tracker-bg { background: var(--navy); }
+    .tracker-inner { max-width: 1200px; margin: auto; }
+    .tracker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; margin-top: 36px; }
+    .tracker-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 22px 18px; text-align: center; text-decoration: none; transition: all .2s; }
+    .tracker-card:hover { background: rgba(245,166,35,0.12); border-color: rgba(245,166,35,0.4); transform: translateY(-3px); }
+    .tracker-icon { font-size: 1.9rem; margin-bottom: 10px; }
+    .tracker-card h4 { font-size: 0.88rem; font-weight: 700; color: white; margin-bottom: 5px; }
+    .tracker-card p { font-size: 0.74rem; color: #8ba0c0; line-height: 1.5; }
+
+    /* ── FAQ ── */
+    .faq-bg { background: var(--gray-light); }
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; cursor: pointer; gap: 12px; }
+    .faq-q span { font-size: 0.9rem; font-weight: 600; color: var(--navy); flex: 1; }
+    .faq-icon { width: 28px; height: 28px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--navy); font-weight: 800; flex-shrink: 0; transition: transform .3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a { display: none; padding: 0 20px 18px; font-size: 0.84rem; color: var(--gray); line-height: 1.7; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── FOOTER ── */
+    footer { background: #080f22; color: #8ba0c0; padding: 56px 20px 28px; }
+    .footer-grid { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 36px; }
+    .footer-brand .name { font-size: 1.2rem; font-weight: 800; color: var(--white); }
+    .footer-brand p { font-size: 0.8rem; line-height: 1.75; margin-top: 10px; }
+    .footer-col h4 { font-size: 0.82rem; font-weight: 700; color: var(--white); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.07em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li a { font-size: 0.8rem; color: #8ba0c0; text-decoration: none; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1200px; margin: auto; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p { font-size: 0.76rem; }
+    .footer-bottom .gold { color: var(--gold); }
+    .social-links { display: flex; gap: 10px; }
+    .social-btn { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; text-decoration: none; transition: all .2s; }
+    .social-btn:hover { transform: translateY(-2px); }
+    .social-wa { background: #25D366; }
+    .social-fb { background: #1877f2; }
+    .social-yt { background: #ff0000; }
+
+    /* ── FLOATING ── */
+    .floating-cta { position: fixed; bottom: 24px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+    .fab { width: 54px; height: 54px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 4px 16px rgba(0,0,0,0.28); transition: transform .2s; text-decoration: none; }
+    .fab:hover { transform: scale(1.1); }
+    .fab-wa { background: #25D366; }
+    .fab-call { background: var(--gold); }
+    .fab-label { font-size: 0.68rem; font-weight: 700; background: white; color: var(--navy); padding: 3px 8px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .scroll-top { position: fixed; bottom: 24px; left: 20px; z-index: 1000; width: 42px; height: 42px; background: var(--navy); color: var(--white); border-radius: 50%; border: none; cursor: pointer; font-size: 1.1rem; box-shadow: 0 4px 14px rgba(0,0,0,0.2); transition: all .2s; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner, .booking-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .hero-card { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links, .nav-btn { display: none; }
+      .hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .section-title { font-size: 1.5rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .topbar .inner { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="inner">
+    <span>📍 Lakarmara Main Road, Doi Mehrma, Jharkhand 814160 &nbsp;|&nbsp; <a href="tel:+919006542636">📞 90065 42636</a></span>
+    <span>🕐 Mon–Sat: 9 AM – 6 PM &nbsp;|&nbsp; Sun: 10 AM – 2 PM</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">V</div>
+      <div class="logo-text">
+        <div class="name">Vishnu CSP Centre</div>
+        <div class="tagline">Banking · Government · Digital Services</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Kaise Karein</a></li>
+      <li><a href="#booking">Booking</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">📅 Book Now</button>
+    <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">🏦 Services</a>
+  <a href="#process" onclick="toggleMenu()">📋 Kaise Karein</a>
+  <a href="#booking" onclick="toggleMenu()">📅 Appointment Book Karein</a>
+  <a href="#faq" onclick="toggleMenu()">❓ FAQ</a>
+  <a href="#contact" onclick="toggleMenu()">📍 Contact & Map</a>
+  <a href="tel:+919006542636" style="color:#16a34a">📞 Call: 90065 42636</a>
+  <a href="https://wa.me/919006542636" target="_blank" style="color:#25D366">💬 WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">✦ Authorized CSP Service Provider — Doi Mehrma, Jharkhand</div>
+      <h1>Vishnu <span>CSP</span> Centre<br/>Aapki Sewa,<br/>Hamare Haath Mein</h1>
+      <p>Banking, Government Schemes, Aadhaar, PAN Card aur Digital Services — sab kuch ek hi jagah par. Fast, Reliable aur 100% Secure. Lakarmara Main Road par milein humse!</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">📅 Appointment Book Karein</a>
+        <a href="#services" class="btn-outline">🔍 Services Dekhein</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>🏆 Hamare Baare Mein</h3>
+      <div class="stat-grid">
+        <div class="stat-item"><div class="stat-num">5000+</div><div class="stat-label">Santusht Customers</div></div>
+        <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Services Available</div></div>
+        <div class="stat-item"><div class="stat-num">6 Yrs</div><div class="stat-label">Experience</div></div>
+        <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">WhatsApp Support</div></div>
+      </div>
+      <div class="open-badge">
+        <div class="dot"></div>
+        <div class="open-text">Abhi Open Hai — Aaj Aayein!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">🏦 Bank Account Opening</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">💰 Cash Deposit / Withdrawal</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🆔 Aadhaar Update</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">📄 PAN Card Apply</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🌾 PM Kisan Registration</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🏥 Ayushman Card</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">📱 Mobile Recharge</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">💡 Bill Payment</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🎓 Scholarship Form</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">✈️ Travel Booking</span><span class="marquee-dot">•</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">🏦 Bank Account Opening</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">💰 Cash Deposit / Withdrawal</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🆔 Aadhaar Update</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">📄 PAN Card Apply</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🌾 PM Kisan Registration</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🏥 Ayushman Card</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">📱 Mobile Recharge</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">💡 Bill Payment</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🎓 Scholarship Form</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">✈️ Travel Booking</span><span class="marquee-dot">•</span>
+  </div>
+</div>
+
+<!-- NOTICES -->
+<div class="notices">
+  <div class="notices-inner">
+    <div class="notice-strip">🔔 <span><strong>Naya Update:</strong> PM Kisan Samman Nidhi Ki 19th Kist Registration Abhi Shuru — Jaldi Karein!</span></div>
+    <div class="notice-strip">📢 <span><strong>New Service:</strong> Ayushman Bharat Health Card Registration Available — Free Mein Banvayen!</span></div>
+    <div class="notice-strip">📋 <span><strong>Reminder:</strong> Ration Card Update ka kaam bhi hota hai hamare centre par — documents lekar aayein.</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-tag">✦ Hamaari Services</div>
+      <h2 class="section-title">15+ Services Ek Hi Jagah Par</h2>
+      <p class="section-sub">Sarkari kaam se lekar banking tak — sab kuch door jaane ki zaroorat nahi.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="svc-icon">🏦</div>
+        <h3>Banking Services</h3>
+        <p>Cash Deposit, Withdrawal, Balance Check, Mini Statement, Fund Transfer (NEFT/IMPS).</p>
+        <span class="svc-badge">Available Daily</span>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🆔</div>
+        <h3>Aadhaar Services</h3>
+        <p>Aadhaar Enrollment, Address/Mobile Update, Aadhaar Download, Aadhaar Linking.</p>
+        <span class="svc-badge">Official Centre</span>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">📄</div>
+        <h3>PAN Card</h3>
+        <p>New PAN Card Apply (Form 49A), PAN Correction, e-PAN Download, PAN-Aadhaar Link.</p>
+        <span class="svc-badge orange">Fast Processing</span>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🌾</div>
+        <h3>PM Kisan Yojana</h3>
+        <p>New Registration, Beneficiary Status Check, KYC Update, 19th Installment Registration.</p>
+        <span class="svc-badge">Active</span>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🏥</div>
+        <h3>Ayushman Bharat</h3>
+        <p>Health Card (Golden Card) banvayen, Family Registration, Hospital List Check.</p>
+        <span class="svc-badge">Free Service</span>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">📱</div>
+        <h3>Recharge & Bill Pay</h3>
+        <p>Mobile Recharge (All Networks), DTH Recharge, Electricity Bill, Water Bill Payment.</p>
+        <span class="svc-badge orange">Instant</span>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🎓</div>
+        <h3>Scholarship & Education</h3>
+        <p>NSP Scholarship Apply, School/College Form Fill, Result Check, Certificate Download.</p>
+        <span class="svc-badge blue">Students</span>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">📋</div>
+        <h3>Government Forms</h3>
+        <p>Ration Card, Voter ID, Labour Card, Jati/Niwas/Aay Praman Patra, Janm Praman.</p>
+        <span class="svc-badge">Govt. Authorized</span>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">✈️</div>
+        <h3>Travel & Insurance</h3>
+        <p>Bus/Train/Flight Ticket Booking, PM Jeevan Jyoti Bima, PM Suraksha Bima Apply.</p>
+        <span class="svc-badge orange">Best Rates</span>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🖨️</div>
+        <h3>Printing & Photocopy</h3>
+        <p>Colour/B&W Printing, Photocopy, Lamination, Spiral Binding, Passport Size Photo.</p>
+        <span class="svc-badge">Low Cost</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-bg" id="process">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-tag">✦ Simple Process</div>
+      <h2 class="section-title">Kaise Karein Apna Kaam?</h2>
+      <p class="section-sub">Sirf 4 steps mein — koi tension nahi, koi line nahi!</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>WhatsApp Ya Call Karein</h3>
+        <p>Pehle humse contact karein. Batayein kaunsa kaam karwana hai — hum batayenge kya kya documents chahiye.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Documents Lekar Aayein</h3>
+        <p>Required documents lekar Lakarmara Main Road, Doi Mehrma aayein. Appointment ya walk-in dono welcome.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Kaam Hoga Turant</h3>
+        <p>Hamare experienced staff aapka kaam fast aur accurate tarike se karenge. Maximum 1 ghante mein processing.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Receipt & Confirmation</h3>
+        <p>Kaam hone ke baad proper receipt milegi. Status update WhatsApp par milega. 100% transparent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-bg" id="booking">
+  <div class="section-inner">
+    <div class="booking-grid">
+      <div class="booking-info">
+        <div class="section-tag">✦ Appointment</div>
+        <h2>Appointment Book Karein</h2>
+        <p>Line mein khade rehne ki zaroorat nahi. Appointment lein aur apni convenient timing par aayein.</p>
+        <ul class="info-list">
+          <li>Same-day appointment available (agar slot ho)</li>
+          <li>WhatsApp confirmation milegi</li>
+          <li>Documents ki list pehle se bhej denge</li>
+          <li>No hidden charges — pehle fee batate hain</li>
+          <li>Senior citizens ko priority service</li>
+        </ul>
+        <div class="doc-needed">
+          <h4>📎 Aam Taur Par Zaroori Documents</h4>
+          <div class="doc-list">
+            <span class="doc-tag">Aadhaar Card</span>
+            <span class="doc-tag">Voter ID</span>
+            <span class="doc-tag">Passport Photo</span>
+            <span class="doc-tag">Mobile Number</span>
+            <span class="doc-tag">Bank Passbook</span>
+            <span class="doc-tag">Ration Card</span>
+          </div>
+        </div>
+      </div>
+      <div class="booking-form">
+        <h3>📅 Appointment Form</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aapka Naam *</label>
+            <input type="text" id="f-name" placeholder="Full Name"/>
+          </div>
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input type="tel" id="f-phone" placeholder="10-digit number"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service *</label>
+          <select id="f-service">
+            <option value="">-- Service Select Karein --</option>
+            <option>Aadhaar Update/Enrollment</option>
+            <option>PAN Card Apply/Correction</option>
+            <option>Bank Account Opening</option>
+            <option>Cash Deposit / Withdrawal</option>
+            <option>PM Kisan Registration</option>
+            <option>Ayushman Health Card</option>
+            <option>Scholarship Form</option>
+            <option>Government Certificate</option>
+            <option>Bill Payment / Recharge</option>
+            <option>Travel/Insurance</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="f-date"/>
+          </div>
+          <div class="form-group">
+            <label>Time Preference</label>
+            <select id="f-time">
+              <option>9 AM – 11 AM</option>
+              <option>11 AM – 1 PM</option>
+              <option>2 PM – 4 PM</option>
+              <option>4 PM – 6 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Extra Information (Optional)</label>
+          <textarea id="f-msg" rows="2" placeholder="Koi bhi zaruri baat likhein..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">📨 Appointment Book Karein</button>
+        <div class="success-msg" id="success-msg">
+          ✅ Appointment Request Bheja Gaya! Hum aapko jald hi WhatsApp par confirm karenge.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-bg">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-tag" style="color:var(--gold-light)">✦ Kyun Chunein Humein?</div>
+      <h2 class="section-title" style="color:white">Bharosa, Speed, aur Accuracy</h2>
+      <p class="section-sub" style="color:#8ba0c0">Sirf ek CSP centre nahi — aapka apna digital seva kendra.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>Fast Processing</h3>
+        <p>Zyada tar kaam 30–60 minute mein complete. Time ki kadar karte hain hum.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔒</div>
+        <h3>100% Secure & Safe</h3>
+        <p>Aapka data secure hai. Sarkari authorized centre — koi fraud nahi.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <h3>WhatsApp Support 24/7</h3>
+        <p>Koi sawaal ho toh WhatsApp pe poochhen — raat ko bhi reply milega.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3>Transparent Fees</h3>
+        <p>Kaam shuru karne se pehle fee batate hain. Koi hidden charges nahi.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🧑‍💼</div>
+        <h3>Experienced Staff</h3>
+        <p>6 saal se zyada ka experience. Sahi documentation, sahi guidance.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏘️</div>
+        <h3>Local Centre</h3>
+        <p>Doi Mehrma aur aas-paas ke sare gawon ke logon ki seva karte hain hum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="tracker-bg" id="quicklinks">
+  <div class="tracker-inner">
+    <div class="section-head">
+      <div class="section-tag" style="color:var(--gold-light)">✦ Sarkari Links</div>
+      <h2 class="section-title" style="color:white">Zaroori Government Portals</h2>
+      <p class="section-sub" style="color:#8ba0c0">Seedha official websites par jayein — ek click mein.</p>
+    </div>
+    <div class="tracker-grid">
+      <a href="https://uidai.gov.in" target="_blank" rel="noopener" class="tracker-card">
+        <div class="tracker-icon">🆔</div>
+        <h4>UIDAI / Aadhaar</h4>
+        <p>Aadhaar status, update, download</p>
+      </a>
+      <a href="https://www.onlineservices.nsdl.com" target="_blank" rel="noopener" class="tracker-card">
+        <div class="tracker-icon">📄</div>
+        <h4>PAN Card (NSDL)</h4>
+        <p>Apply, correction, status check</p>
+      </a>
+      <a href="https://pmkisan.gov.in" target="_blank" rel="noopener" class="tracker-card">
+        <div class="tracker-icon">🌾</div>
+        <h4>PM Kisan Portal</h4>
+        <p>Registration, beneficiary status</p>
+      </a>
+      <a href="https://beneficiary.nha.gov.in" target="_blank" rel="noopener" class="tracker-card">
+        <div class="tracker-icon">🏥</div>
+        <h4>Ayushman Bharat</h4>
+        <p>Eligibility check, card download</p>
+      </a>
+      <a href="https://scholarships.gov.in" target="_blank" rel="noopener" class="tracker-card">
+        <div class="tracker-icon">🎓</div>
+        <h4>NSP Scholarship</h4>
+        <p>Apply, track application</p>
+      </a>
+      <a href="https://epds.jharkhand.gov.in" target="_blank" rel="noopener" class="tracker-card">
+        <div class="tracker-icon">🍚</div>
+        <h4>Ration Card (JH)</h4>
+        <p>Jharkhand EPDS portal</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="test-bg">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-tag">✦ Customer Reviews</div>
+      <h2 class="section-title">Log Kya Kehte Hain</h2>
+      <p class="section-sub">Hamare santusht customers ki aawaz.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"PM Kisan registration ke liye bahut jagah gaya tha, kahi kaam nahi hua. Vishnu CSP Centre mein ek ghante mein sab ho gaya. Bahut shukriya!"</p>
+        <div class="test-author"><div class="avatar">RK</div><div><div class="author-name">Ramesh Kumar</div><div class="author-loc">Doi Mehrma</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Meri beti ka scholarship form yahan se bhara. Staff ne bahut achha samjhaya aur koi dikkat nahi aayi. Sabko recommend karti hun."</p>
+        <div class="test-author"><div class="avatar">SD</div><div><div class="author-name">Sunita Devi</div><div class="author-loc">Lakhara</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Aadhaar mein mobile number update karna tha. Bina kisi pareshani ke 20 minute mein ho gaya. Fees bhi bilkul sahi thi. Bahut bharosemand centre hai."</p>
+        <div class="test-author"><div class="avatar">MH</div><div><div class="author-name">Mohan Hembram</div><div class="author-loc">Pichri</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★☆</div>
+        <p>"Ayushman card banwaya, bilkul free mein. Staff professional hai aur WhatsApp par jaldi reply karte hain. Apne gaon ke sabse achhe centre hain ye."</p>
+        <div class="test-author"><div class="avatar">PL</div><div><div class="author-name">Parvati Lohra</div><div class="author-loc">Mehrma</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-bg" id="faq">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-tag">✦ Sawaal & Jawab</div>
+      <h2 class="section-title">Aksar Pooche Jaane Wale Sawaal</h2>
+      <p class="section-sub">Koi confusion? Yahan dekhein.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Aadhaar update mein kitna time lagta hai?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">Aadhaar update request submit hone ke baad UIDAI ki taraf se 7–10 working days mein update hota hai. Hamara kaam us din ho jaata hai jis din aap aate hain.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>PAN Card apply karne mein kya kya chahiye?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">Aadhaar Card, Address Proof, 2 Passport Size Photos aur mobile number. Agar kisi ke liye apply kar rahe hain toh unke documents bhi laayein.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>PM Kisan ki 19th kist ke liye kya karna hoga?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">Aadhaar Card, Bank Passbook aur zameen ke kagaz lekar aayein. Pehle KYC complete karni hogi. Hum poora registration process karenge.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Kya Sunday ko bhi centre khula rehta hai?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">Haan, Sunday ko 10 AM se 2 PM tak kaam hota hai. Emergency mein WhatsApp par contact karein — koshish karenge ki kaam ho jaaye.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Fees kitni hogi? Pehle se pata chalega?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">Bilkul! Hum kaam shuru karne se pehle hi full fees bata dete hain. Koi hidden charge nahi. Sarkari fees alag hoti hai, service charge alag — dono alag-alag batate hain.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Kitni door hai Lakarmara Main Road, Doi Mehrma?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">Hum Lakarmara Main Road par hain, Doi Mehrma, Jharkhand. Neeche Google Map se exact location dekh sakte hain ya 90065 42636 par call karein — hum aapko direction denge.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + MAP -->
+<section class="contact-bg" id="contact">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-tag">✦ Hamare Paas Aayein</div>
+      <h2 class="section-title">Contact & Location</h2>
+      <p class="section-sub">Koi bhi kaam ke liye seedha aayein ya pehle call karein.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-box">
+          <h3>📞 Hum Se Milein</h3>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-value">Lakarmara Main Road,<br/>Doi Mehrma, Jharkhand — 814160</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone / WhatsApp</div>
+              <div class="contact-value"><a href="tel:+919006542636">90065 42636</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value"><a href="https://wa.me/919006542636" target="_blank">wa.me/919006542636</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-label">Opening Hours</div>
+              <table class="hours-table">
+                <tr><td>Monday – Friday</td><td>9:00 AM – 6:00 PM</td></tr>
+                <tr><td>Saturday</td><td>9:00 AM – 6:00 PM</td></tr>
+                <tr class="closed"><td>Sunday</td><td>10:00 AM – 2:00 PM</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="map-wrap">
+          <!-- Google Maps embed for Doi Mehrma, Jharkhand area -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3648.0!2d86.7!3d24.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDIwJzAwLjAiTiA4NsKwNDUnMDAuMCJF!5e0!3m2!1sen!2sin!4v1718000000000!5m2!1sen!2sin"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Vishnu CSP Centre Location — Lakarmara Main Road, Doi Mehrma, Jharkhand">
+          </iframe>
+        </div>
+        <div class="map-cta">
+          <a href="https://maps.google.com/?q=Lakarmara+Main+Road+Doi+Mehrma+Jharkhand" target="_blank" class="map-btn gold">🗺️ Google Maps Mein Kholein</a>
+          <a href="https://maps.google.com/maps/dir//Lakarmara+Main+Road+Doi+Mehrma+Jharkhand" target="_blank" class="map-btn">🧭 Directions Lein</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="name">Vishnu CSP Centre</div>
+      <p>Lakarmara Main Road, Doi Mehrma, Jharkhand 814160. Banking, Government aur Digital Services — aapke gaon ke paas, aapke liye.</p>
+      <div class="social-links" style="margin-top:16px">
+        <a href="https://wa.me/919006542636" target="_blank" class="social-btn social-wa" title="WhatsApp">💬</a>
+        <a href="https://facebook.com" target="_blank" class="social-btn social-fb" title="Facebook">f</a>
+        <a href="https://youtube.com" target="_blank" class="social-btn social-yt" title="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Aadhaar Services</a></li>
+        <li><a href="#services">PAN Card</a></li>
+        <li><a href="#services">Banking</a></li>
+        <li><a href="#services">PM Kisan</a></li>
+        <li><a href="#services">Ayushman Card</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#booking">Appointment</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#quicklinks">Sarkari Portals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919006542636">📞 90065 42636</a></li>
+        <li><a href="https://wa.me/919006542636">💬 WhatsApp</a></li>
+        <li><a href="#contact">📍 Doi Mehrma, JH</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span class="gold">Vishnu CSP Centre</span>. Lakarmara Main Road, Doi Mehrma, Jharkhand.</p>
+    <p>Designed with ❤️ for local service</p>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-cta">
+  <div style="display:flex;align-items:center;gap:8px">
+    <span class="fab-label">WhatsApp</span>
+    <a href="https://wa.me/919006542636?text=Namaste%2C%20main%20appointment%20lena%20chahta%20hun" target="_blank" class="fab fab-wa" title="WhatsApp">💬</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <span class="fab-label">Call Now</span>
+    <a href="tel:+919006542636" class="fab fab-call" title="Call">📞</a>
+  </div>
+</div>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Top par jayen">↑</button>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+
+  // Scroll to top button
+  window.addEventListener('scroll', function() {
+    const btn = document.getElementById('scrollTop');
+    if (window.scrollY > 300) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Appointment form
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const service = document.getElementById('f-service').value;
+    const date = document.getElementById('f-date').value;
+    if (!name || !phone || !service || !date) {
+      alert('Kripaya Name, Mobile, Service aur Date zaroor bharein!');
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      alert('Sahi 10-digit mobile number dalein.');
+      return;
+    }
+
+    // Open WhatsApp with pre-filled message
+    const time = document.getElementById('f-time').value;
+    const msg = document.getElementById('f-msg').value.trim();
+    const waText = encodeURIComponent(
+      `Namaste! Main appointment lena chahta/chahti hun.\n\n` +
+      `Naam: ${name}\nMobile: ${phone}\nService: ${service}\nDate: ${date}\nTime: ${time}` +
+      (msg ? `\nNote: ${msg}` : '')
+    );
+    window.open(`https://wa.me/919006542636?text=${waText}`, '_blank');
+
+    document.getElementById('success-msg').style.display = 'block';
+    setTimeout(() => document.getElementById('success-msg').style.display = 'none', 8000);
+  }
+
+  // Set min date on booking form to today
+  const dateInput = document.getElementById('f-date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+  }
+</script>
+</body>
+</html>
